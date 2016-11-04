@@ -2,7 +2,7 @@
 
 ## General structure
 
-The nightjar site is based on django, a web framework written in python. The text content is stored in mysql while images and everything else is on the file system. The games are build with Racket (a dialect of the lisp programming language which matches the client side game language which gets compiled to javascript). Racket provides it's own web server for each game, running on a local address. These are reverse proxied by Apache in order to connect them to an external URL, and in some cases are also load balanced.
+The nightjar site is based on django, a web framework written in python. The text content and site structure is stored in mysql while images and everything else is on the file system. The games are built with Racket (a dialect of the lisp programming language which matches the client side game language we use which gets compiled to javascript). Racket provides it's own web server for each game, running on a local IP address. These are reverse proxied by Apache in order to connect them to an external URL, and in some cases are also load balanced too.
 
 ## First steps
 
@@ -130,4 +130,5 @@ Start the game server:
 Run this in each of the game directories. The IP address used is
 specified in the 'run' shell script.
 
-Remember to chmod the www directory back to 755
+Remember to chmod the www directory back to it's correct permissions:
+$ sudo chmod 755 /var/www
