@@ -4,6 +4,10 @@
 
 The nightjar site is based on django, a web framework written in python. The text content and site structure is stored in mysql while images and everything else is on the file system. The games are built with Racket (a dialect of the lisp programming language which matches the client side game language we use which gets compiled to javascript). Racket provides it's own web server for each game, running on a local IP address. These are reverse proxied by Apache in order to connect them to an external URL, and in some cases are also load balanced too.
 
+The Apache setup on the main site server (nightjar1) configures the django site, the nest hunting and nightjar games as well as the class egglab version which are all running here.
+
+The secondary server (nightjar2) only contains the main egglab game.
+
 ## First steps
 
 Update everything on the destination server:
@@ -132,3 +136,4 @@ specified in the 'run' shell script.
 
 Remember to chmod the www directory back to it's correct permissions:
 $ sudo chmod 755 /var/www
+
