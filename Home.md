@@ -100,6 +100,11 @@ Activate the site by creating a symbolic link:
     $ sudo ln -s ../sites-available/nightjar nightjar
     $ sudo apache2ctl restart
 
+Set up apache modules we need:
+
+    $ sudo apt-get install libapache2-mod-wsgi
+    $ sudo a2enmod headers proxy proxy_http rewrite
+
 Test the site by putting the IP address in your browser.
 Any errors go to /var/log/apache2/nightjar-error.log
 
